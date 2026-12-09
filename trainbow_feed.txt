@@ -1,1 +1,1 @@
-{"builds": ["00d54fbc78fc"], "letters": [], "notes": []}
+{"builds": ["073698e70ee9"], "letters": ["2026-12-09T01:04:00-05:00"], "notes": ["a letter by rail: <b>[TRAINBOW] All aboard: the Reading Trainbow is yours, Max</b> <button type=\"button\" class=\"go alt\" style=\"padding:4px 10px;font-size:13px\" onclick=\"go('inbox');var d=document.getElementById('letter_TB-001');if(d){d.open=true;d.scrollIntoView();}\">open it in the Eagle</button>"]}
