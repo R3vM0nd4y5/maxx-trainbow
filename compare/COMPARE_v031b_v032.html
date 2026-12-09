@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>CCB v4 compare v031b to v032 (crayon)</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f6f3ea;color:#1b2a41}header{background:#0b3a73;color:#ffd100;padding:10px 18px;font-size:18px;font-weight:700}header small{color:#fff;font-weight:400;margin-left:12px}.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;background:#e9e2cf;position:sticky;top:0}.tabs button{border:2px solid #0b3a73;background:#fff;color:#0b3a73;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer}.tabs button.on{background:#0b3a73;color:#ffd100}.panel{display:none;padding:10px 18px}.panel.on{display:block}.row{background:#fff;border:1px solid #cfc6ad;border-radius:10px;margin:10px 0;padding:10px 14px}.row h3{margin:0 0 6px 0;color:#0b3a73}.row h3 span{color:#8a7b4a;font-weight:400;font-size:13px;margin-left:10px}.txt{display:flex;gap:14px;margin-bottom:8px}.txt div{flex:1;font-size:13px;line-height:1.35}.was{background:#fbeaea;border-left:4px solid #c0392b;padding:6px 8px}.now{background:#eaf6ea;border-left:4px solid #1e8449;padding:6px 8px}.txt b{display:block;font-size:11px;letter-spacing:.08em;color:#555;margin-bottom:2px}.pair{display:flex;gap:12px}.pair figure{margin:0;flex:1;text-align:center}.pair img{width:100%%;height:auto;border:1px solid #bbb}.pair figcaption{font-size:12px;color:#555;margin-top:3px}</style></head><body>
+<header>CHOO CHOO BOYS v4 . what changed from v031b to v032<small>crayon edition . 2 pages . left is v031b, right is v032 . the changed lines above each pair</small></header>
+<div class="tabs">
+<button class="on" onclick="show(0)">JOURNEY (1)</button>
+<button class="" onclick="show(1)">BACK (1)</button>
+</div>
+<div class="panel on" id="p0">
+<div class="row"><h3>Page 26<span>JOURNEY</span></h3>
+<div class="txt"><div class="was"><b>WAS (v031b)</b>Your turn: number the boxes in order. crane lifts . truck delivers . ship sails . train hauls . truck brings</div><div class="now"><b>NOW (v032)</b>Your turn: number these three in the order they happen at the rail ramp: crane lifts . train hauls . truck delivers.</div></div>
+<div class="pair"><figure><img src="thumbs/crayon_v031b_p026.jpg" alt="Page 26 v031b"><figcaption>v031b</figcaption></figure><figure><img src="thumbs/crayon_v032_p026.jpg" alt="Page 26 v032"><figcaption>v032</figcaption></figure></div>
+</div>
+</div>
+<div class="panel " id="p1">
+<div class="row"><h3>Page 73<span>BACK</span></h3>
+<div class="txt"><div class="was"><b>WAS (v031b)</b>Box order: ship sails (1), truck brings (2), crane lifts (3), train hauls (4), truck delivers (5). The three rides are on the ship, the train and the trucks; the crane only lifts the box from one to the next.</div><div class="now"><b>NOW (v032)</b>Rail ramp order: truck delivers (1), crane lifts (2), train hauls (3). The three rides are on the ship, the truck and the train; the box is never unpacked between them.</div></div>
+<div class="pair"><figure><img src="thumbs/crayon_v031b_p073.jpg" alt="Page 73 v031b"><figcaption>v031b</figcaption></figure><figure><img src="thumbs/crayon_v032_p073.jpg" alt="Page 73 v032"><figcaption>v032</figcaption></figure></div>
+</div>
+</div>
+<script>function show(i){var b=document.querySelectorAll(".tabs button"),p=document.querySelectorAll(".panel");for(var k=0;k<p.length;k++){p[k].className="panel"+(k==i?" on":"");b[k].className=(k==i?"on":"")}}</script>
+<!-- stamp: written by cbt_compare_board.py from COMPARE_v031b_v032.tsv at 2026-11-30 15:55:59 -->
+</body></html>
