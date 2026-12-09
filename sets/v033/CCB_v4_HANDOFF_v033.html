@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHOO CHOO BOYS Version 4 (v033): the fix round, for the Chief Dispatcher</title>
+<style>body{font-family:Segoe UI,Helvetica,Arial,sans-serif;margin:0;background:#fff8e6;color:#1b2a41}header{background:#0b3a73;color:#ffd100;padding:14px 22px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#fff;font-size:14px}.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 22px;background:#f4cf18;position:sticky;top:0}.tabs button{border:2px solid #0b3a73;background:#fff;color:#0b3a73;font-weight:700;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:14px}.tabs button.on{background:#0b3a73;color:#ffd100}.panel{display:none;padding:14px 22px 30px;max-width:980px}.panel.on{display:block}h2{color:#0b3a73;font-size:19px;margin:18px 0 6px;border-bottom:2px solid #f4cf18;padding-bottom:3px}p{line-height:1.5;margin:8px 0}ul{margin:6px 0 10px 22px}li{margin:4px 0;line-height:1.45}.stat{display:inline-block;background:#fff;border:1px solid #cfc6ad;border-radius:10px;padding:8px 14px;margin:4px 6px 4px 0;min-width:120px}.stat b{display:block;font-size:22px;color:#0b3a73}.stat span{font-size:12px;color:#555}table{border-collapse:collapse;margin:8px 0 12px;background:#fff}th,td{border:1px solid #cfc6ad;padding:5px 9px;font-size:13px;vertical-align:top;text-align:left}th{background:#e9e2cf;color:#0b3a73}a{color:#0b3a73;font-weight:700}.note{font-size:12px;color:#666;margin:4px 0}.link{display:block;margin:5px 0;padding:8px 12px;background:#fff;border:1px solid #cfc6ad;border-radius:8px}</style></head><body>
+<header><h1>CHOO CHOO BOYS Version 4 (v033): the fix round, for the Chief Dispatcher</h1><p>CHOO CHOO BOYS Train Coloring &amp; Activity Book, Version 4. Open each tab; nothing scrolls far.</p></header>
+<div class="tabs">
+<button class="on" onclick="show(0)">START HERE</button>
+<button class="" onclick="show(1)">THE FIX REGIME</button>
+<button class="" onclick="show(2)">YOUR SCALAR-TRIPLE</button>
+<button class="" onclick="show(3)">TELLING VS DOING</button>
+<button class="" onclick="show(4)">WHAT CHANGES IN v033</button>
+<button class="" onclick="show(5)">THE FORK AND THE DISK</button>
+<button class="" onclick="show(6)">HOW TO REPLY</button>
+</div>
+<div class="panel on" id="p0">
+<h2>Version 4, build v033: the fix round, in build from v031b</h2>
+<p>Max, this is the page for the next build of the CHOO CHOO BOYS Train Coloring and Activity Book, Version 4. v031b (the set Jeff approved on November 30) stays exactly as it is in the folder CCB_v4_FINAL_v021 on your Mac; nothing in it has changed. v033 is the first FIX build on top of it, and it is being built by Apollo on your Mac from the fix ledger you two wrote today. When its files land, they land in this folder, beside this page.</p>
+<p>Jeff asked for one thing to be said plainly here: there is no problem between the three of us, there is a misalignment, and this page is the alignment. The tabs tell you what the fix regime is, what your own three tests are (you named them, and they are now the measure of every fix), what the difference is between telling an engine to do a thing and having the system-process that does it, and what exactly changes in v033, line by line, with a label.</p>
+<div class="stat"><b>86</b><span>book pages</span></div>
+<div class="stat"><b>64</b><span>fixes on the ledger</span></div>
+<div class="stat"><b>21</b><span>text fixes in v033 (round 1)</span></div>
+<div class="stat"><b>15</b><span>hard-fail repairs (round 2)</span></div>
+<div class="stat"><b>28</b><span>redraws (round 3)</span></div>
+<p class="note">The folder on your Mac: /Users/max/Library/CloudStorage/OneDrive-Personal/Coloring_Book_Test/3-READY-FOR-YOU/CCB_v4_FINAL_v033/ (this page is here; the v033 PDFs arrive here when Apollo lands them). The approved set stays at .../3-READY-FOR-YOU/CCB_v4_FINAL_v021/.</p>
+<a class="link" href="../../_intake_rebox/YGM_20261202_vssSpeedy_to-cbtApollo_BRIEF-184-THE-FIX-PLAN_Maxs-SXBs-in-order_round-1-text-only-as-v033-on-the-crowns-word_v031b-the-fork_the-LaCie-after.md">The fix plan Apollo is working from (BRIEF-184)</a><p class="note">../../_intake_rebox/YGM_20261202_vssSpeedy_to-cbtApollo_BRIEF-184-THE-FIX-PLAN_Maxs-SXBs-in-order_round-1-text-only-as-v033-on-the-crowns-word_v031b-the-fork_the-LaCie-after.md</p>
+<a class="link" href="../../cbtMAX/fix_ledger.tsv">The fix ledger (73 rows, written by Apollo today)</a><p class="note">../../cbtMAX/fix_ledger.tsv</p>
+<a class="link" href="../CCB_v4_FINAL_v021/CCB_v4_HANDOFF_v031.html">The approved set, v031b (unchanged)</a><p class="note">../CCB_v4_FINAL_v021/CCB_v4_HANDOFF_v031.html</p>
+</div>
+<div class="panel " id="p1">
+<h2>SXB, then FIX, then a new VERSION. Never a fix on the approved set.</h2>
+<p>An SXB is a strike-back: you look at a page and say what is wrong with it, in your words. A FIX is one change that answers one SXB, on one page, with a label. A VERSION is a numbered build that carries a set of fixes and nothing else, so that any version can be opened beside the last and the difference read line by line. v031b is the fork: every fix lands in a new version above it, and v031b is never overwritten, so if a round turns out worse than it was worth we step back to v031b without losing anything.</p>
+<p>Why the rounds: round 1 is words only (21 fixes), the fastest and the safest, so it ships first as v033 and you can read every changed line against its label. Round 2 is the 15 drawing repairs where a figure is missing a part or a part is wrong (a head, a crane leg, feet, couplers, gauges, the pointing hand). Round 3 is the 28 redraws, where a page is a real place drawn wrong or too fine to color. Rounds 2 and 3 come as before-and-after proofs first; you color the proof; what colors well is kept. Your words: coloring tests determine what we keep.</p>
+<table>
+<tr><th>round</th><th>what</th><th>how many</th><th>state</th><th>ships as</th></tr>
+<tr><td>1</td><td>text fixes, no art</td><td>21</td><td>being built by Apollo from v031b</td><td>v033, held for Jeff&#x27;s review and your read</td></tr>
+<tr><td>2</td><td>hard-fail repairs (a missing or wrong part)</td><td>15</td><td>owed; proof pairs first</td><td>a later version, after your coloring test</td></tr>
+<tr><td>3</td><td>redraws (real places, too fine to color)</td><td>28</td><td>owed; proof pairs first</td><td>a later version, after your coloring test</td></tr>
+<tr><td>sources</td><td>corrections to our own plan documents</td><td>7</td><td>done</td><td>no page changes</td></tr>
+</table>
+<p>The gates every version passes before it is handed to you: the book walk (contents, page numbers, cross-references, answers, giveaways, promises, trademarks), the byte-for-byte check that nothing changed except the labelled lines, the maps that name every page that differs, and Jeff&#x27;s eye on the changed pages. A fix that quietly breaks something else is held, not forced; that is the whole reason for the labels.</p>
+</div>
+<div class="panel " id="p2">
+<h2>The three tests you gave Apollo are the measure of every fix</h2>
+<p>When Jeff read your prompt to Apollo he saw a thing he calls a SCALAR-TRIPLE-CORNER: three tests that hold at every page, at every version, in every edition. In his words to you: 1) railway-realism-and-consistency, 2) color-comfortably-all-tools, 3) exploration-of-detail-should-be-enjoyable. In your own words, as Apollo wrote them down: make each page believable as a railway scene, clear enough to color comfortably, and rewarding to explore in detail.</p>
+<p>That is now the rule on the fix ledger: every row answers the three tests yes or no before it ships, and a fix that passes one test by failing another does not ship. Your other words are on the ledger too: coloring tests determine what we keep; a pixel check alone does not establish coloring comfort; one continuous coloring image per page, no split panels, collages or insets; freedom to choose colors, shade, pause and return.</p>
+<ul>
+<li>Test 1, railway realism and consistency: every machine from a real one, every caption true, every real place drawn as it is. Rows T01 to T04, T18, T19 and the round 3 real-place redraws answer this test.</li>
+<li>Test 2, color comfortably with every tool: lines a marker can stop at, spaces a crayon can fill, nothing too fine to color. The round 3 too-fine redraws and the marker proofs at print size answer this test.</li>
+<li>Test 3, exploration of detail should be enjoyable: medium detail, rewarding to look at, not overwhelming. The slop paper Apollo read informs this test; your coloring decides it.</li>
+</ul>
+</div>
+<div class="panel " id="p3">
+<h2>Telling an engine to do a thing is not the same as having the system that does it</h2>
+<p>Here is the misalignment, plainly. When you told Apollo to go through the book and improve it in all aspects, that was a good instruction, and Apollo did what an engine on an island can do: it wrote plans, guides, a fix queue, a fix manual, measurements of every page, and a ledger. It did not change a page, because changing a page in this project runs through a process: a labelled fix, a numbered version, the gates, Jeff&#x27;s word, and a folder on your Mac that holds the result. None of that process was connected while APOLLO-COMMS was closed, so nothing could land, and from where you sat it looked like nothing was being built. Both of those are true at once. That is the whole confusion, and it is not a fault of yours or of ours; it is what happens when a good instruction meets no process.</p>
+<p>The difference is orthogonal, not a matter of effort. Telling an engine what to do is one axis; building the engineering so the system can do it, check it, version it and hand it to you is the other. The second axis is what this project has been since November 14: 177 letters to Apollo, 83 back, 69 faults logged with a remedy, 31 version numbers, every one of them a step on the second axis. Your base-design images are the first axis&#x27;s best work: the system was built on top of them, after your own loop through Claude, Codex, Canva and Adobe gave us the starting point. Nothing here replaces that design; the system scales it.</p>
+<p>So the way in is the one Jeff described in the thread: the recap mail, this page, and APOLLO-COMMS open. When the lines are open, what you tell Apollo becomes a ledger row the same hour, the row becomes a fix in a numbered version, and the version comes back to you in this folder with its labels. When the lines are closed, what you tell Apollo stays a plan. There is no argument in that; there is a process, and it is now running again as of today, 15:0x Eastern.</p>
+</div>
+<div class="panel " id="p4">
+<h2>Round 1, the 21 text fixes, each with its label</h2>
+<p>Every row below is one labelled fix from the ledger Apollo wrote today. The label is the ledger id (T = a text fix in round 1; C = one of Jeff&#x27;s own two). The TEST column is our read of which of Max&#x27;s three tests the fix serves (Max and Apollo may move a row; say so in the reply): 1 = believable as a railway scene (realism and consistency), 2 = clear enough to color comfortably, 3 = rewarding to explore in detail; &quot;contest&quot; and &quot;cover&quot; mean the row changes the contest page or the covers and front matter, which the three tests do not measure. The last column is Apollo&#x27;s own tag from the ledger: R = checked against a source; J = a judgment from the drawing. The STATE column is live: OWED until Apollo lands the fix in v033, BUILT when it has, with the page file as proof. Nothing outside these rows changes in v033.</p>
+<table>
+<tr><th>label</th><th>page</th><th>what changes</th><th>TEST (Max&#x27;s 1, 2, 3)</th><th>state</th><th>Apollo&#x27;s tag (R source, J judgment)</th></tr>
+<tr><td>T01</td><td>71</td><td>Caption describes Big Boy (4-8-8-4) under a K4s drawing: name the K4s, &quot;a Pennsylvania Railroad K4s, a 4-6-2&quot;</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T02</td><td>16</td><td>&quot;Modern&quot; rotary plow was built in the early 1900s: &quot;An old rotary plow, rebuilt with modern power, still at work in 2013&quot;</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T03</td><td>19</td><td>Mallard 126 mph becomes 125 mph (Guinness)</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T04</td><td>53</td><td>Lionel 2026 &quot;six years&quot; becomes two runs: 1948-49 as a 2-6-2, 1951-53 as a 2-6-4 [R, weak sources]</td><td>1</td><td>OWED</td><td>-</td></tr>
+<tr><td>T05</td><td>25</td><td>&quot;115 to 150 cars&quot; becomes &quot;100 or more cars&quot;; &quot;fit under bridges&quot; becomes &quot;bridges and tunnels tall enough for them&quot;</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T06</td><td>28</td><td>Subway weekday ridership becomes &quot;3.4 to 3.7 million&quot; (MTA 2024 figures differ)</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T07</td><td>12</td><td>1869 telegraph shows today&#x27;s International Morse: add &quot;in today&#x27;s Morse code&quot; or draw the American Morse O</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T08</td><td>39</td><td>Add &quot;Many Lionel trains are built a little smaller than true O scale&quot;</td><td>1</td><td>OWED</td><td>R, J</td></tr>
+<tr><td>T09</td><td>36, 41</td><td>G scale &quot;1/22 to 1/29&quot; becomes &quot;about 1/20 to 1/32&quot;</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T10</td><td>44</td><td>&quot;Tin&quot; becomes &quot;stamped from thin sheets of tin-plated steel&quot;</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T11</td><td>63</td><td>Caption &quot;Silver Rifle&quot; vs credit &quot;Silver Scout&quot;: one name, the photographed car</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T12</td><td>10</td><td>Coloring tip on &quot;driving wheels&quot;: in 1893 only the back pair was driven</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T13</td><td>49</td><td>The ZW whistle is a lever, not a button: the words (the drawing is R28)</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T14</td><td>15</td><td>&quot;Long purple shadows&quot; with no light drawn: name the light or drop the shadows</td><td>1</td><td>OWED</td><td>J</td></tr>
+<tr><td>T15</td><td>74</td><td>Answer key says p59&#x27;s outriggers rest on the blocks; true only after H04: hold or reword</td><td>1</td><td>OWED</td><td>J</td></tr>
+<tr><td>T16</td><td>15, 16, 19, 25, 31, 34</td><td>A bold word runs into the next word (plan v001 section 8). VERIFY against v031b first: v030 changed the spacing before the bold word on pages 9-35 (READ_ME_FIRST.txt line 27)</td><td>3</td><td>OWED</td><td>-</td></tr>
+<tr><td>T17</td><td>78-80</td><td>Glossary gains six words: gauge, scale, three-rail track, tinplate, DCC, transformer</td><td>3</td><td>OWED</td><td>J</td></tr>
+<tr><td>T18</td><td>23</td><td>Source photo is Cajon Pass, California; caption names Utah: credit it or use a Utah photo</td><td>1</td><td>OWED</td><td>R</td></tr>
+<tr><td>T19</td><td>67</td><td>Until R01: &quot;a depot inspired by the 1898 Lehigh Valley station&quot;; drop &quot;warm red brick&quot; until the color is confirmed (one weak source says yellow)</td><td>1</td><td>OWED</td><td>R, J</td></tr>
+<tr><td>T20</td><td>8</td><td>The contest rewrite with the ages removed (drafted, not built)</td><td>contest</td><td>OWED</td><td>-</td></tr>
+<tr><td>T21</td><td>covers, front matter</td><td>Max&#x27;s &quot;remove the ages&quot;: remove the printed age ranges (plan v001 section 11 names where)</td><td>contest</td><td>OWED</td><td>-</td></tr>
+<tr><td>C01</td><td>covers, front matter, page 8</td><td>The age range reads &quot;ages 7 to 14&quot; wherever it appears. Jeff&#x27;s SXB of Dec 2: the book is marketed to adults too, so 14 must be on the cover, and an ambitious seven-year-old can. This replaces T21 (remove the ages), which stays on record as Max&#x27;s.</td><td>cover</td><td>OWED</td><td>J</td></tr>
+<tr><td>C02</td><td>6 (how to print)</td><td>The printing guidance becomes suggestions: print-on-demand (Amazon or another site) is the buyer&#x27;s option; the marker edition prints one-sided on demand because of bleed-through; crayon and colored pencil may print one- or two-sided either way; a home printer gets the same suggestion in one line. Jeff&#x27;s SXB of Dec 2: no stink, no decision on who pays.</td><td>page 6</td><td>OWED</td><td>J</td></tr>
+</table>
+<p class="note">Source: cbtMAX/fix_ledger.tsv (Apollo, 2026-12-02 15:33 EST), rows T01 to T21. Rounds 2 and 3 (H and R rows) are not in v033; they come as proof pairs for your coloring test first.</p>
+</div>
+<div class="panel " id="p5">
+<h2>v031b is the fork; the LaCie is next</h2>
+<p>v031b is bound on both machines and named on the ledger as the fork: every fix builds above it, and we can step back to it at any time. Your Mac&#x27;s disk read 0.43 GB free on December 1 and 17 GB this afternoon; nothing in rounds 2 and 3 renders until the disk reads more than 10 GB free. Once the next revisions have your approval, the working disk moves to the LaCie external drive on your Mac, so the big renders stop fighting the system disk.</p>
+</div>
+<div class="panel " id="p6">
+<h2>Two doors, both open</h2>
+<ul>
+<li>Reply to the email that brought you here (it reaches r3vm0nd4y5@gmail.com). The mail engine files it the minute it lands and raises it to Jeff with the answer drafted. Nothing changes in the book without Jeff&#x27;s word.</li>
+<li>Or tell Apollo on your Mac, with APOLLO-COMMS open: it writes your items as a letter to Speedy the same hour, and they become ledger rows with labels.</li>
+<li>One line per item, with the page number: p37 the depot windows too small for crayon. We answer every item with fix, hold, or why.</li>
+</ul>
+<p class="note">Who is who: Jeff, the crown, every change on his word. Speedy, the engine seat on Jeff&#x27;s PC: the gate, the bind, this folder, this page. Apollo, the engine seat on your Mac: the renders, the roads, the ledger, v033.</p>
+</div>
+<script>function show(i){var b=document.querySelectorAll(".tabs button"),p=document.querySelectorAll(".panel");for(var k=0;k<p.length;k++){p[k].className="panel"+(k==i?" on":"");b[k].className=(k==i?"on":"")}}</script>
+<!-- stamp: written by cbt_handoff_page.py from the register at 2026-12-02 19:14:47 -->
+</body></html>
