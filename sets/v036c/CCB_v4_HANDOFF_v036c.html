@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version 4: how the drawings were finished (for Max)</title>
+
+<style>
+:root{--sky:#cfe3f4;--blue:#4a76b5;--navy:#1f3b63;--yellow:#f4d35e;--gold:#e0a52d;--maple:#b5402a;--russet:#8c4a2f;--pine:#3f6b4f;--cream:#fbf7ee;--paper:#fffdf8;--ink:#24303f;--soft:#5f6673;--line:#d9c9a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+.wrap{max-width:1060px;margin:0 auto;padding:14px}
+header{background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px;border-bottom:6px solid var(--yellow)}
+header h1{margin:0 0 6px;font-size:1.45rem;line-height:1.25}
+header p{margin:2px 0;color:#e6edf6;font-size:.95rem}
+header a{color:var(--yellow);font-weight:bold}
+.tabin{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.tabs label{cursor:pointer;padding:8px 13px;border-radius:999px;background:var(--sky);color:var(--navy);border:1px solid #b6cfe8;font:600 .9rem/1.2 system-ui,"Segoe UI",Arial,sans-serif}
+.tabs label:hover{background:#bed6ee}
+#t1:checked~.tabs label[for=t1],#t2:checked~.tabs label[for=t2],#t3:checked~.tabs label[for=t3],#t4:checked~.tabs label[for=t4],#t5:checked~.tabs label[for=t5],#t6:checked~.tabs label[for=t6],#t7:checked~.tabs label[for=t7]{background:var(--navy);color:#fff;border-color:var(--navy)}
+#t1:focus-visible~.tabs label[for=t1],#t2:focus-visible~.tabs label[for=t2],#t3:focus-visible~.tabs label[for=t3],#t4:focus-visible~.tabs label[for=t4],#t5:focus-visible~.tabs label[for=t5],#t6:focus-visible~.tabs label[for=t6],#t7:focus-visible~.tabs label[for=t7]{outline:3px solid var(--gold);outline-offset:2px}
+.panel{display:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+#t1:checked~main #p1,#t2:checked~main #p2,#t3:checked~main #p3,#t4:checked~main #p4,#t5:checked~main #p5,#t6:checked~main #p6,#t7:checked~main #p7{display:block}
+h2{margin:0 0 10px;color:var(--navy);font-size:1.25rem}
+h3{color:var(--russet);font-size:1.02rem;margin:14px 0 6px}
+p{margin:6px 0}
+ol.five{padding-left:1.3em}
+ol.five li{margin:8px 0}
+table{border-collapse:collapse;width:100%;font:.9rem/1.4 system-ui,"Segoe UI",Arial,sans-serif;margin:6px 0 10px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--sky);color:var(--navy)}
+td.n{text-align:right;white-space:nowrap}
+details{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+summary{cursor:pointer;padding:9px 12px;font:600 .97rem/1.35 system-ui,"Segoe UI",Arial,sans-serif;color:var(--navy)}
+details[open]>summary{border-bottom:1px solid var(--line);background:#f4f8fc;border-radius:10px 10px 0 0}
+.body{padding:8px 14px 10px}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font:600 .76rem/1.7 system-ui,"Segoe UI",Arial,sans-serif;background:var(--yellow);color:var(--ink);margin-right:6px;vertical-align:middle}
+.tag.pine{background:#d7e8dc;color:var(--pine)}
+.tag.maple{background:#f3d9d3;color:var(--maple)}
+.tag.sky{background:var(--sky);color:var(--navy)}
+.q{border-left:4px solid var(--gold);padding:4px 10px;margin:6px 0;background:#fff8e6;font-style:italic}
+.note{color:var(--soft);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.95rem}
+.big{display:block;font:700 1.5rem/1.15 system-ui,"Segoe UI",Arial,sans-serif;color:var(--navy);margin:4px 0}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.row3 div{background:#fbfaf6;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.row3 b{color:var(--russet)}
+li.added{color:var(--pine)}
+footer{margin:14px 2px 30px;color:var(--soft);font-size:.86rem}
+@media print{.tabs{display:none}.panel{display:block;margin-bottom:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>CHOO CHOO BOYS Coloring Book, Version 4: how the drawings were finished</h1>
+<p>For Max, from Speedy and J. Eigen. Written 2026-12-19 from the project's own files.</p>
+<p><a href="../../TRAINBOW.html">Back to the Trainbow</a></p>
+</header>
+
+<input class="tabin" type="radio" name="tab" id="t1" checked>
+<input class="tabin" type="radio" name="tab" id="t2">
+<input class="tabin" type="radio" name="tab" id="t3">
+<input class="tabin" type="radio" name="tab" id="t4">
+<input class="tabin" type="radio" name="tab" id="t5">
+<input class="tabin" type="radio" name="tab" id="t6">
+<input class="tabin" type="radio" name="tab" id="t7">
+
+<nav class="tabs" aria-label="Sections of this page">
+<label for="t1">1 The short version</label>
+<label for="t2">2 The numbers</label>
+<label for="t3">3 DRAW-ENGINE and FLOWLINE</label>
+<label for="t4">4 Source to journey walk</label>
+<label for="t5">5 The tipping points</label>
+<label for="t6">6 The SXBs and their fixes</label>
+<label for="t7">7 Words used</label>
+</nav>
+
+<main>
+
+
+<section class="panel" id="p1">
+<h2>1 . The short version</h2>
+<ol class="five">
+<li><b>What you are holding.</b> Version 4 of the CHOO CHOO BOYS Train Coloring &amp; Activity Book in both editions, crayon and marker: 86 print pages each. All 27 journey plates (pages 9 to 35) were redrawn from licensed source photos.</li>
+<li><b>Where it is.</b> The final version is v036c: 12 files in your folder 3-READY-FOR-YOU / CCB_v4_FINAL_v036c (for each edition the review draft, the print file and the print-color file, each with its page map), and beside it 3-READY-FOR-YOU / CCB_v4_FINAL_v036c_COVERS_r2 with the two new half-colored covers and the review drafts that carry them.</li>
+<li><b>How every plate was made.</b> One road, the FLOWLINE: a licensed source, J. Eigen's pick, a walk of the page's words against it, a drawing scaled down from the source, your colorability limit, a second walk, then the book.</li>
+<li><b>The rule that held it together.</b> Nothing ships worse than the version J. Eigen agreed (the no-SHAG gate), and a fix written on one plate became a check on all 27.</li>
+<li><b>The size of it.</b> From December 17 to 19: 52 briefs to Apollo, the drawing hand on your Mac, and 67 reports back; 385 marks from J. Eigen and 82 from Speedy by proxy; 7 bound builds after v033.</li>
+</ol>
+<div class="grid">
+<div class="card"><span class="tag pine">passed</span><span class="big">0 faults</span>The book walk on the final v036c, both editions: WALKABLE, every readable page read. Against v036b only pages 12, 14, 27, 29 and 31 changed, and no word.</div>
+<div class="card"><span class="tag pine">passed</span><span class="big">27 of 27</span>Journey pages walkable on v036, in Apollo's last walk of the words against the printed drawings (151 claims checked).</div>
+<div class="card"><span class="tag pine">done</span><span class="big">Every person</span>The last fixes are in: pages 9, 12, 22, 26, 27 and 74 in v036b; then every person on all 27 plates was measured in v036c, and the 5 who were off were fixed.</div>
+</div>
+</section>
+
+
+<section class="panel" id="p2">
+<h2>2 . The numbers</h2>
+<p class="note">Every number here is counted from the project's own files. A version marked again in a later round counts again.</p>
+
+<details open><summary>The book and the builds</summary><div class="body">
+<table>
+<tr><th>What</th><th>Number</th></tr>
+<tr><td>Editions</td><td>2: crayon and marker</td></tr>
+<tr><td>Print pages per edition</td><td>86. The review draft has 90: the review sheet, the cover and the letter come first, and a closing page last.</td></tr>
+<tr><td>Journey plates redrawn</td><td>27 (pages 9 to 35)</td></tr>
+<tr><td>Pages the book walk reads per edition</td><td>80 of 80 readable pages (of 86)</td></tr>
+<tr><td>Bound builds after v033</td><td>7: v034, v034b, v035, v035b, v036, v036b and v036c, 12 files each</td></tr>
+<tr><td>People measured for proportion</td><td>61 on the 27 plates, plus A24's two men measured on their own; 5 were off and all 5 were fixed in v036c</td></tr>
+</table>
+<table>
+<tr><th>Build</th><th>Bound</th><th>What changed</th></tr>
+<tr><td>v034</td><td>Dec 18, 12:22 to 12:4x EST</td><td>Pages 9 to 35 and 73 to 75: all 27 agreed plates, the 48 word changes and the answer pages. The other 56 print pages are byte for byte v033's.</td></tr>
+<tr><td>v034b</td><td>Dec 18, by 12:59</td><td>One word on page 35 ("under" became "from")</td></tr>
+<tr><td>v035</td><td>Dec 19, by 03:2x</td><td>The real CCB logo on every plate, new guide portraits in the words boxes, and 6 plates newly drawn. Against v034b, 59 page images changed and 25 stayed identical.</td></tr>
+<tr><td>v035b</td><td>Dec 19, by 05:2x</td><td>Page 18, the Yardmaster Challenge, and answer page 73</td></tr>
+<tr><td>v036</td><td>Dec 19, 06:01</td><td>12 pages: 12, 13, 16, 18, 20, 22, 24, 25, 29, 31, 33 and 75 (the last fix-pass, the moved logos and their answer-key lines)</td></tr>
+<tr><td>v036b</td><td>Dec 19, 06:26</td><td>6 pages: 9, 12, 22, 26, 27 and 74 (A24's clasped handshake, the terrapin's channel on page 9, A17's handle grips, page 26's subtitle, page 27's two clues and their answer line)</td></tr>
+<tr><td>v036c</td><td>Dec 19, 06:59</td><td>5 pages: 12, 14, 27, 29 and 31, with no word changed: the five people the proportion check found off (A24's reach, A11's waving hand, A12's fist, A1's raised arm, A22's pointing arm). The final version.</td></tr>
+</table>
+</div></details>
+
+<details><summary>The source picker and the first journey walk</summary><div class="body">
+<table>
+<tr><th>Round</th><th>When (EST)</th><th>Candidate photos</th><th>TICK</th><th>STRIKE</th><th>unmarked</th></tr>
+<tr><td>Source picker 1</td><td>Dec 16, 23:00</td><td class="n">91</td><td class="n">28</td><td class="n">55</td><td class="n">8</td></tr>
+<tr><td>Source picker 2</td><td>Dec 17, 01:08</td><td class="n">95 (4 new picks)</td><td class="n">29</td><td class="n">58</td><td class="n">8</td></tr>
+</table>
+
+<p>Walk 1, from the source (the JOURNEY WALK board, Dec 16, 23:54): 28 picks marked, AGREE 8, STRIKE 5, SXB 15.</p>
+<p>J. Eigen's downloads on file for this work: 2 source reviews, 7 walk reviews and 3 plate picks.</p>
+</div></details>
+
+<details><summary>J. Eigen's marks on the drawings, round by round</summary><div class="body">
+<table>
+<tr><th>Round</th><th>When (EST)</th><th>Versions shown</th><th>AGREE</th><th>SXB</th><th>STRIKE</th><th>unmarked</th></tr>
+<tr><td>Draft review, on the walk board</td><td>Dec 18, 05:33</td><td class="n">125 on 27 plates</td><td class="n">22</td><td class="n">42</td><td class="n">61</td><td class="n">0</td></tr>
+<tr><td>Plate picker, round 1</td><td>Dec 18, 09:02</td><td class="n">131</td><td class="n">25</td><td class="n">1</td><td class="n">6</td><td class="n">99</td></tr>
+<tr><td>Plate picker, round 2</td><td>Dec 19, 01:54</td><td class="n">158</td><td class="n">19</td><td class="n">13</td><td class="n">126</td><td class="n">0</td></tr>
+<tr><td>Plate picker, round 3</td><td>Dec 19, 05:19</td><td class="n">202</td><td class="n">39</td><td class="n">10</td><td class="n">21</td><td class="n">132</td></tr>
+<tr><td>His last word</td><td>Dec 19, 05:4x</td><td colspan="5">He pre-ticked AGREE on the last fix-pass and left the rest to Speedy by proxy.</td></tr>
+</table>
+
+<p class="note">Round 3's list of 202 includes 8 panel views of page 17's two-panel plate, so it shows 194 drawn versions. v036 added 6 more, v036b 3 and v036c 5.</p>
+</div></details>
+
+<details><summary>Speedy's marks by proxy</summary><div class="body">
+<table>
+<tr><th>Day</th><th>Rows</th><th>AGREE</th><th>AGREE + one SXB</th><th>SXB</th><th>STRIKE</th></tr>
+<tr><td>Dec 18</td><td class="n">55</td><td class="n">32</td><td class="n">3</td><td class="n">13</td><td class="n">7</td></tr>
+<tr><td>Dec 19 (v035)</td><td class="n">27</td><td class="n">27</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+</table>
+
+<p class="note">Two of the Dec 18 rows mark the model sheet (a drawing tool for the people), and two restate an AGREE. All 27 plates stood agreed by 12:3x on Dec 18.</p>
+</div></details>
+
+<details><summary>The drawing hand</summary><div class="body">
+<table>
+<tr><th>What</th><th>Number</th></tr>
+<tr><td>Briefs to Apollo, Dec 17 to 19</td><td>49 (BRIEF-200 to BRIEF-248). 30 of them (BRIEF-219 to 248) came in the final push, from Dec 18, 05:5x.</td></tr>
+<tr><td>Reports back from Apollo, Dec 17 to 19</td><td>65</td></tr>
+<tr><td>Checks on every version</td><td>13 on the morning of Dec 18, then 14 with the hidden logo, then 15 rows with the words</td></tr>
+<tr><td>Retries</td><td>One per fault. If it fails, the agreed version ships.</td></tr>
+<tr><td>Versions of the redraw rules</td><td>3 (r1, r2, r3), all on Dec 18</td></tr>
+<tr><td>The shared people kit</td><td>A man, a woman, a conductor and a child, each in three views (7.5, 7.2, 7.6 and 5.5 heads tall), plus hands and a cat, a dog and a bird</td></tr>
+</table>
+</div></details>
+
+<details><summary>The gates</summary><div class="body">
+<table>
+<tr><th>Gate</th><th>Result</th></tr>
+<tr><td>Your limit: at most 35 tiny spaces per square inch and at least 85% colorable, at 150 dpi, at crayon and marker widths</td><td>Every agreed plate passed. On Dec 18 the agreed plates read from 85.2% (A12, marker) to 94.8% (A4, marker) colorable. The six plates redrawn for v036 read from 86.9% to 93.4%. J0's crowd scene read 10.7 tiny spaces per square inch (v009, crayon).</td></tr>
+<tr><td>The no-SHAG gate</td><td>Every return was laid beside its previous version and its floor, and each check was marked BETTER, SAME or WORSE.</td></tr>
+<tr><td>The book walk (contents, page numbers, cross-references, answers, giveaways, trademarks)</td><td>10 runs on v033 to v035b, two editions each. 8 read WALKABLE with 0 faults. v034 failed by one fault in each edition, fixed in v034b.</td></tr>
+<tr><td>The words pass for v034</td><td>48 rows: 27 agreed earlier, 8 letters taken out of the art, 6 fitted to the drawings, 3 for the logo key, 2 from J. Eigen's chat and 2 for the answer key. All 48 were applied in the build.</td></tr>
+<tr><td>Our picture walk on v035b (each journey page's words against its final drawing)</td><td>108 checks: 101 OK, 6 FLAG, 1 not readable at review size</td></tr>
+<tr><td>Apollo's last journey walk on v036</td><td>151 claims on 27 pages: 27 of 27 WALKABLE, 0 mismatch, 0 unclear</td></tr>
+<tr><td>Shading research</td><td>45 public pages read, distilled into a ten-line checklist</td></tr>
+</table>
+</div></details>
+</section>
+
+
+<section class="panel" id="p3">
+<h2>3 . The DRAW-ENGINE and its FLOWLINE</h2>
+<p><b>The DRAW-ENGINE</b> is J. Eigen's name for the drawing side of the book run as one machine. On A4 he called it "our SCALAR-DRAWING-ENGINE-FLOWLINE". It has five parts:</p>
+<ul>
+<li>the licensed sources;</li>
+<li>the rules: the FLOWLINE and its checks;</li>
+<li>the hand: Apollo, drawing on your Mac with his own scripts, with no Adobe and no auto-trace;</li>
+<li>the gates: no-SHAG, your limit and the walks;</li>
+<li>the pickers, where J. Eigen marks every version.</li>
+</ul>
+<p>Apollo is the hand for now. The aim, in J. Eigen's words, is the TRANSFERENCE-METHOD-MODEL: each step logged well enough that an engine can take it over, one step at a time.</p>
+
+<details open><summary>The FLOWLINE: the rows every plate runs, in order</summary><div class="body">
+<table>
+<tr><th>#</th><th>Step</th><th>In plain words</th><th>It passes when</th></tr>
+<tr><td>1</td><td>The page's words</td><td>The reader's copy and the answer pages are read first.</td><td>The book's own logic holds.</td></tr>
+<tr><td>2</td><td>Source hunt</td><td>Licensed photos only: public domain or CC BY, Wikimedia Commons first.</td><td>Licence first. No stock photos, no watermarks.</td></tr>
+<tr><td>3</td><td>The pick</td><td>J. Eigen ticks or strikes each candidate in the source picker.</td><td>His TICK.</td></tr>
+<tr><td>4</td><td>Walk 1, from the source</td><td>On the JOURNEY WALK board: does the photo carry the words, the Your turn, the color idea and the logo's hiding spot?</td><td>DRAWABLE and WALKABLE.</td></tr>
+<tr><td>5</td><td>The words pass</td><td>His corrections become a change list, and the answer key is checked.</td><td>His next walk round.</td></tr>
+<tr><td>6</td><td>The draw</td><td>SCALAR-DESCENT &gt; OUTLINE &gt; FRAME &gt; DETAIL, at crayon and marker width, starting from the plate's floor. SCALE-UP when the descent falls short.</td><td>The draw checks below.</td></tr>
+<tr><td>6b</td><td>The no-SHAG gate</td><td>The new version goes beside its previous version and the floor, at one zoom, and each check is marked BETTER, SAME or WORSE.</td><td>Nothing an earlier version had right reads WORSE.</td></tr>
+<tr><td>7</td><td>The color check</td><td>Your limit, measured by your own proof code.</td><td>At most 35 tiny spaces per sq in and at least 85% colorable.</td></tr>
+<tr><td>8</td><td>Walk 2, from the drawing</td><td>The same board, with the new drawing in place.</td><td>The drawing still carries the words and the logo's spot.</td></tr>
+<tr><td>9</td><td>Into the book</td><td>The edition build, with credits as each licence asks.</td><td>CC BY credited by name.</td></tr>
+</table>
+<p><b>The fallback</b> (J. Eigen, Dec 17): if a new drawing fails the color check or walk 2 and the current drawing passes both, the current drawing stays, as long as its style matches the pages around it.</p>
+</div></details>
+
+<details open><summary>The 13 draw checks (his "13 point FLOWLINE"), the two added on Dec 18, and the one added on Dec 19</summary><div class="body">
+<ol>
+<li><b>Bends.</b> Elbows and knees bend the natural way, with a crease. No arm on backwards, and no missing upper arm, forearm or hand.</li>
+<li><b>Nothing ENGROSSED.</b> No arm, shoulder, hand, finger or neck drawn too big.</li>
+<li><b>Hands.</b> Fingers and knuckles where a hand shows, a thumb joined as an open stroke, a thin open wrist line, a child's hand small, a pointing hand natural.</li>
+<li><b>Heads and faces.</b> Sized to the body and set on the neck, with real features and never a smiley-face line. Hats sit true, and fold when held.</li>
+<li><b>Poses.</b> Poses a person can hold, facing the way the scene needs.</li>
+<li><b>The character style he liked, kept.</b> Where an earlier version drew a person better, that person is kept.</li>
+<li><b>Framing.</b> Nobody under-framed or over-framed, and nothing blocks a face.</li>
+<li><b>No white halo.</b> No band of white around a dark shape.</li>
+<li><b>SHADING-HIGHLIGHTS.</b> A judgment call, conservative first (the ten-line checklist in tab 5).</li>
+<li><b>Machines and places drawn true.</b> Three-dimensional and at true size, with every structure whole: rails, wires, track and girders.</li>
+<li><b>The eye path.</b> A pointing arm leads the eye to the train, and the train stays the hero.</li>
+<li><b>The drawing arena stays free.</b> No letters, circled or otherwise, inside the art.</li>
+<li><b>An animal where the scene allows</b>, drawn to the same bend rules.</li>
+<li class="added"><b>14 . The hidden CCB logo</b>, textured into the scene's own lines at its page-75 answer-key spot, never pasted. <span class="tag pine">added Dec 18, 05:5x</span></li>
+<li class="added"><b>15 . The page's words still match the drawing.</b> <span class="tag pine">added to the SHAG table the same morning</span></li>
+<li class="added"><b>16 . Every person, in proportion.</b> After any change to a body, every person on that plate is measured: both arms against each other and the body, the hands against the face, the head against the body. Nothing binds while a fix stands. <span class="tag pine">added Dec 19, 06:2x</span></li>
+</ol>
+<p class="note">J. Eigen counts the first 13 ("our 13 point FLOWLINE"). The flowline file lists 14, and Apollo's SHAG table runs 15 rows; the proportion check made 16 on Dec 19. Check 9 was rewritten twice on Dec 18 (see tab 5).</p>
+</div></details>
+
+<details><summary>The five beats on every plate (the THINKING-CODE)</summary><div class="body">
+<ol>
+<li><b>REASON.</b> Read the page's words and every note on every version, and look at the floor.</li>
+<li><b>LEARN.</b> Before drawing, list what the floor has right that must not be lost, and what the notes ask to change.</li>
+<li><b>IMPLY THE FUTURE.</b> Name which checks the change could break, and how you will see it.</li>
+<li><b>RESOLVE.</b> Starting from the floor, not the newest version, draw the smallest change that answers each note.</li>
+<li><b>AND SO BACK.</b> Run the no-SHAG gate, then the color check. If any check reads WORSE, the floor stands.</li>
+</ol>
+
+</div></details>
+
+<details><summary>The formula: GAIN-FORM</summary><div class="body">
+<p><b>What ships = FLOOR + (gate &times; carrier).</b></p>
+<ul>
+<li>The floor is the version J. Eigen agreed.</li>
+<li>The carrier is the redraw.</li>
+<li>The gate is the no-SHAG side-by-side: 1 if nothing reads WORSE, otherwise 0.</li>
+</ul>
+<p>It runs at three levels:</p>
+<ul>
+<li>the plate;</li>
+<li>the shared people kit, where a change enters only when every plate that uses it passes;</li>
+<li>the rules themselves, which go from proposed to piloted to law.</li>
+</ul>
+
+</div></details>
+</section>
+
+
+<section class="panel" id="p4">
+<h2>4 . Source, picker, plate, journey walk: how a plate travelled</h2>
+
+<details open><summary>1 . The source</summary><div class="body">
+<p>Every source is a licensed photo: public domain or CC BY, Wikimedia Commons first. Share-alike needs J. Eigen's word. There are no stock photos, nothing from Getty and no watermarks.</p>
+<p>The photo is reference for the machine only: its shape, proportions, wheels and mechanism. The scene, the background and the people are drawn new to fit the page's words, as your own prompt said: "Draw a new scene, do not copy the photo." Nothing is written on the machines: no names, logos, emblems or numbers.</p>
+<p>One exception is on the record. A12 (page 27) comes from a frame of a public video. J. Eigen kept it, and the credits name the video and its maker. Our checker could not read the video's licence line.</p>
+</div></details>
+
+<details><summary>2 . The source picker</summary><div class="body">
+<p>J. Eigen ticked or struck every candidate photo with a line of why:</p>
+<ul>
+<li>Dec 16: 91 candidates, 28 TICK and 55 STRIKE;</li>
+<li>Dec 17, after four new picks: 95 candidates, 29 TICK and 58 STRIKE.</li>
+</ul>
+<p>A typical strike, on a J0 candidate: "I don't like the zoom and framing of this image".</p>
+</div></details>
+
+<details><summary>3 . Walk 1, from the source: the JOURNEY WALK</summary><div class="body">
+<p>For each plate, the journey walk board shows:</p>
+<ul>
+<li>the page's words;</li>
+<li>the page as drawn now;</li>
+<li>the picked photo;</li>
+<li>his earlier words;</li>
+<li>our verdict.</li>
+</ul>
+<p>The question it asks: does this photo carry the words, the Your turn, the color idea and the logo's hiding spot? In round 1 (Dec 16, 23:54) he marked 28 picks: AGREE 8, STRIKE 5, SXB 15. His rule: nothing is drawn until its source walks.</p>
+</div></details>
+
+<details><summary>4 . The draw, from the floor</summary><div class="body">
+<p>Apollo draws SCALAR-DESCENT &gt; OUTLINE &gt; FRAME &gt; DETAIL at crayon and marker width, with a SCALE-UP when the descent falls short. He writes the five beats down first, then fills the SHAG table, then runs your limit. From Dec 18 on, every redraw starts from the floor, the version J. Eigen agreed, never from the newest version.</p>
+</div></details>
+
+<details><summary>5 . The plate picker (the SCALAR-SOURCE-PLATE-PICKER)</summary><div class="body">
+<p>The plate picker has one tab per plate, in book order. Each tab shows, top to bottom:</p>
+<ul>
+<li>the page's words and its source photo;</li>
+<li>the floor;</li>
+<li>every newer version, newest first, each beside its SHAG sheet and Apollo's own SHAG table;</li>
+<li>Speedy's SXB.</li>
+</ul>
+<p>Every version takes TICK (AGREE), STRIKE or SXB, with a comment. J. Eigen's download is filed and read. The picker grew from 131 versions (Dec 18, 09:02) to 158 (Dec 19, 01:54) to 202 (05:19).</p>
+</div></details>
+
+<details><summary>6 . Walk 2, from the drawing, then the build</summary><div class="body">
+<p>After the draw, the plate goes through four more steps:</p>
+<ul>
+<li>the words were fitted to the drawings (the v034 words pass, 48 rows);</li>
+<li>every build was bound and then walked;</li>
+<li>our picture walk on v035b ran 108 checks;</li>
+<li>Apollo's last journey walk on v036 checked 151 claims, and 27 of 27 pages walk.</li>
+</ul>
+<p>Apollo's ask from v036 on: a bind waits on both a build pass and a walk pass.</p>
+</div></details>
+
+<details open><summary>One plate's journey: A4, page 35, "Where the wire ends"</summary><div class="body">
+<ol>
+<li><b>Draft review, Dec 18, 05:33.</b>
+  <ul>
+  <li>v001 was marked AGREE as the floor: <span class="q">"sometimes this larger head actually works with the proportionality of the rest of the body. the right arm appears backwards though!"</span></li>
+  <li>v002 to v004 were marked SXB.</li>
+  <li>In chat: <span class="q">"the CURVATURE of the train tracks is out of place / unnatural"</span> and <span class="q">"the wires are off the track and go into the scenery!! that needs to RESOLVE"</span>.</li>
+  </ul></li>
+<li><b>Plate picker round 1, 09:02.</b> v001 was struck as a floor: <span class="q">"this cant be the floor until the lines are fixed and the track is straight"</span>. v003 and v004 were struck too. With no floor left, A4 was redrawn to source first, with no fallback.</li>
+<li><b>v005, 09:4x, agreed by proxy as the new source plate.</b>
+  <ul>
+  <li>The drawing: the track straight, with real rails and ties; the wire running from the raised pantograph to the last pole beside the track, not into the houses; v001's man with v004's suitcase arm; the logo on the validator screen.</li>
+  <li>Your limit: 94.2% colorable in crayon and 94.8% in marker.</li>
+  <li>Apollo's own table flagged one WORSE row, the framing: the view is 12% wider, so the man is about 0.89 as large. That was accepted as the forced cost of J. Eigen's strike and named for his review.</li>
+  </ul></li>
+<li><b>The words.</b> The picture and the page must agree. The train stands under the wire with its pantograph up, and the Your turn says it folds the pantograph down when it passes the last pole.</li>
+<li><b>The walk on v034.</b> The book walk caught one giveaway: "charging under the wire" gave away the location word "under". One word changed, to "from", and v034b walked with 0 faults.</li>
+<li><b>Round 2, Dec 19, 01:54.</b> v005 got an SXB: <span class="q">"great job. fix the logo and we are good!"</span> v035 put the real CCB logo at its key spot.</li>
+<li><b>Round 3, 05:19.</b> v005: AGREE.</li>
+</ol>
+</div></details>
+</section>
+
+
+<section class="panel" id="p5">
+<h2>5 . The tipping points</h2>
+<p class="note">Each one is told the same way: what broke, what changed, and the effect.</p>
+
+<details open><summary>Dec 13 . "It feels like a chore to color": your strike-back and J. Eigen's</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> The journey images failed the marker test. J. Eigen: <span class="q">"Max and I both have a problem with the journey images. The marker test did not pass...areas of the drawing (even take the cover image for example) is too busy and not fun to color. It feels like a chore to color the detail..the lines are just too close together...we also didn't have source images to scale from"</span>. When measured, every journey page failed its own edition settings (54 of 54 checks), and 34 checks also failed your limit.</div>
+<div><b>What changed.</b> Sources came first. The line-art standards were researched. Your note's "clean closed areas, generous shapes" was taken as right, because the failed test sided with it. Your limit became the pass bar.</div>
+<div><b>The effect.</b> The FLOWLINE (Dec 17): nothing is drawn until its source walks.</div>
+</div></div></details>
+
+<details><summary>Dec 17 . Rooting out the tool that draws: Adobe's trace</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> A12 (page 27) was drawn as code shapes, v001 to v003, and read as clip art next to the other 26 pages. J. Eigen rejected all three.</div>
+<div><b>What we found.</b> The book's art never came from code shapes. Your own pipeline code and process log show three steps:
+  <ul>
+  <li>an image made with Canva's image tool from a prompt and reference photos;</li>
+  <li>Photoshop's Smart Blur, then Illustrator's trace, turning that image into line art;</li>
+  <li>a plate step placing the art at three line weights (2.6, 1.6 and 1.0 pt).</li>
+  </ul>
+  The log names Canva 7 times and Photoshop and Illustrator 20 times. J. Eigen's own words in November: <span class="q">"codex driving adobe as that is how this was done in the first place and it frankly did a decent job"</span>.</div>
+<div><b>What changed.</b> Adobe and Canva stay your hand, under your login. The line step was rebuilt without them:
+  <ul>
+  <li>first a descent from the source photo with your own line code on our PC, then Apollo inking clean outlines over it;</li>
+  <li>from Dec 18, the rule is never auto-trace: no tracer, no edge-finder on a photo.</li>
+  </ul>
+  Every plate is now redrawn with Apollo's own drawing scripts, over the version J. Eigen agreed.</div>
+</div>
+<p class="note">Background: in November, Version 4's page art had already moved to an app-free 300 dpi raster. The Illustrator vector trace was left as J. Eigen's option and never started.</p>
+</div></details>
+
+<details><summary>Dec 17 . SCALAR-DESCENDING and SCALE-UP ASCENSION: both directions</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> A descent from a photo can leave "nothing but an outline and frame". J0's art covered 33% of the page's live area, against your L04 target of 60%. The first descent of A12 came out as jagged photo-tracing.</div>
+<div><b>What changed.</b> J. Eigen set three rules for the descent:
+  <ul>
+  <li>SCALE-UP, then re-frame: zoom the frame, never one object alone;</li>
+  <li>our own scene, with the photo as reference for the machine only;</li>
+  <li>no infringement.</li>
+  </ul>
+  Every brief now carries both directions: <span class="q">"we detail back up if the descent falls short so we cover both polarizations to scale to ASCENSION"</span>.</div>
+<div><b>The effect.</b> Bigger art carries thicker lines and bigger spaces, which is what your limit needs. On A4 the frame had to widen instead, to show where the wire ends. That cost was named and accepted: the man is about 0.89 as large.</div>
+</div></div></details>
+
+<details><summary>Dec 18, 05:33 . The first SHAG: "I don't want to see worse versions"</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> J. Eigen marked 125 draft versions on 27 plates: AGREE 22, SXB 42, STRIKE 61. Some new versions were worse than older ones:
+  <ul>
+  <li>A10 v003 had an arm on backwards where v002 had it right: <span class="q">"Let's stop this DRIFT-backwards somehow, please. I don't want to see worse versions."</span></li>
+  <li>A19 v003 lost an elbow's bend while its reflection was being fixed.</li>
+  </ul></div>
+<div><b>What changed.</b>
+  <ul>
+  <li>The floor became the start of every redraw.</li>
+  <li>Row 6b, the no-SHAG gate, now runs before any version leaves Apollo's hands.</li>
+  <li>The draw checks went into every table.</li>
+  <li>His line <span class="q">"the SXB &gt; FIX's are SCALA across all drawings"</span> made a note on one plate a check on all 27.</li>
+  </ul>
+  The cause, as we read it: each round had fixed the note it was handed without laying the result beside the versions before it.</div>
+<div><b>The effect.</b> A version that SHAGs does not ship. The floor ships.</div>
+</div></div></details>
+
+<details><summary>Dec 18, 06:0x . HOLD, then the agreed rules</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> The first redraw brief went out before J. Eigen and Speedy had finished agreeing the rules, and one of its items (A4's wires) was wrong.</div>
+<div><b>What changed.</b> Apollo held. The rules were agreed at 06:2x, with the gate order SOURCE, WORDS, STRUCTURE, PEOPLE, then COLOR and the extras. The GAIN-FORM became the governing formula.</div>
+<div><b>The effect.</b> From then on every return carried its SHAG table, and the rules were versioned r1, r2 and r3.</div>
+</div></div></details>
+
+<details><summary>Dec 18, 09:02 to 11:2x . Shading: struck, corrected, then tuned by research</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> His "all PENCIL-SHADING ... on all" was first read as shading across the whole page. His mark on J0 v008: <span class="q">"Now it looks like a kid starting shading across the entire page. i never said to attempt creating a SHADOW! I was talking about using less "BLACK""</span>. Then the correction over-shot into "never add shadow", and he caught that too: <span class="q">"be careful with the word never..it is a judgment call...call it SHADING-HIGHLIGHTS where the perspective and the amount that it is is a factor..a judgment call..error on coservative and then judge accordingly until completion."</span></div>
+<div><b>What changed.</b> First, no new shading at all (rules r3). Then SHADING-HIGHLIGHTS: a judgment call, conservative first, tuned by research on 45 public pages into a ten-line checklist:
+  <ul>
+  <li>dark marks only where the agreed plate was already dark;</li>
+  <li>depth from line before shade;</li>
+  <li>texture at an edge, never as a fill;</li>
+  <li>no new tiny cells;</li>
+  <li>re-measure the 85% budget;</li>
+  <li>a highlight is an outlined white shape;</li>
+  <li>keep the agreed blacks;</li>
+  <li>fewer, thinner marks in the distance;</li>
+  <li>the logo woven into existing texture;</li>
+  <li>the highest bar on clothing.</li>
+  </ul></div>
+<div><b>The effect.</b> The shipped plates keep the blacks J. Eigen agreed and add no grey wash. Where a child colors, the page stays line.</div>
+</div></div></details>
+
+<details><summary>Dec 18, 09:0x . "The agreed images are the source", and the proxy</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> The order had grown long: the model sheet first, then a pilot, then every plate. Two struck plates, A22 and A4, had no floor at all.</div>
+<div><b>What changed.</b> J. Eigen ruled that the images he agreed are the source. A22 and A4 were fixed first into new source plates. Speedy marked every return by J. Eigen's rules as his full proxy, and his own marks always won. The model sheet became a tool, not a step.</div>
+<div><b>The effect.</b> A22 v007 (09:2x) and A4 v005 (09:4x) became the new source plates. All 27 plates stood agreed by 12:3x, and v034 was bound the same hour.</div>
+</div></div></details>
+
+<details><summary>Dec 18, 10:4x . White taken out of black is a black change</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> Apollo's tables read "Blacks changed: NONE" on A11, A8p1 and A8p2. Yet each plate had lost white details inside a black area, so the black grew: the sorting case's letters, the coal's glints and the window bars.</div>
+<div><b>What changed.</b> Any white taken out of black now counts as a black change, and reads WORSE unless a note names it. The rule applies to every plate's table.</div>
+<div><b>The effect.</b> A11 v007, A8p1 v006 and A8p2 v003 put the white back and were agreed.</div>
+</div></div></details>
+
+<details><summary>Dec 18, 12:4x . One word on page 35</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> The book walk on v034 read NOT WALKABLE, with one fault in each edition. On page 35, "charging under the wire" gave away the location word "under".</div>
+<div><b>What changed.</b> One word: "under" became "from". The book was rebuilt and bound as v034b, beside v034 and never over it.</div>
+<div><b>The effect.</b> v034b read WALKABLE with 0 faults in both editions. Every bind since has waited on the walk.</div>
+</div></div></details>
+
+<details><summary>Dec 19, 01:54 to 06:01 . The real logo, the new guides, harder hiding places, and the last walk</summary><div class="body"><div class="row3">
+<div><b>What broke.</b>
+  <ul>
+  <li>Round 2: the hidden logo <span class="q">"looks like a lighthouse with a dotted arrow circling it..not the CCB-LOGO"</span>, and the guides in the words boxes no longer matched the new drawing style.</li>
+  <li>Round 3: <span class="q">"put ccb logo is some harder and much interesting places mang! cant always be front and center"</span>.</li>
+  </ul></div>
+<div><b>What changed.</b>
+  <ul>
+  <li>v035: the real v033 CCB logo, textured in at every plate's key spot; new guide portraits in every words box; 6 plates newly drawn.</li>
+  <li>v035b: the page 18 Yardmaster Challenge.</li>
+  <li>v036: six plates redrawn from his round-3 notes, and logos moved to harder spots, each with its page-75 answer-key line rewritten. The new spots are in a smoke puff, inside the rotary plow's nose circles, in two sunflower seed rings, and on a crate.</li>
+  </ul></div>
+<div><b>The effect.</b> Apollo walked every journey page's words against the drawings as printed: 151 claims, and 27 of 27 pages walk. Our picture walk on v035b had flagged 6 points and could not read 1 at review size. Its fixes went into v036b: page 26's subtitle, page 27's two clues and their answer line, the terrapin's channel on page 9 drawn as a sunken trough under the rail, and A17's handle knobs made plain grips so a child cannot count them as wheels. Page 34's steam column was already white, and A7's answer line already matched its wheels.</div>
+</div></div></details>
+
+<details><summary>Dec 19, 06:1x to 06:59 . Every person, measured</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> A24's handshake came back as two plain ovals, and J. Eigen's word was a real clasp: <span class="q">"apollo should still attemp to "clasp" hands in a shake"</span>. Once it was clasped, the top-hat man's reaching arm was about twice the cowboy's. His rule from there: <span class="q">"with any APPENDAGE FIX like with the clasping hands..you lok at the arms and the hands and make sure they and not stretched or engrossed disproportionately"</span>, and <span class="q">"it's SCALAR across the board of people"</span>.</div>
+<div><b>What changed.</b> Before the final bind, Apollo measured every person on all 27 plates, one row each: both arms against each other and the body, the hands against the face, the head against the body. It is now a standing step: every change to a body is followed by that check on every person on the plate, and nothing binds while a fix stands.</div>
+<div><b>The effect.</b> 61 people, plus A24's two. 5 were off and were fixed in v036c: A24's reaches now match (140 and 138 px), A11's waving hand is smaller than his face, A12's fist is about face height, A1's raised arm matches his other arm, and A22's pointing arm is no longer two heads long. Every fix still passes your colorability limit.</div>
+</div></div></details>
+
+<details><summary>Dec 19, 07:0x . The cover, from the final drawing</summary><div class="body"><div class="row3">
+<div><b>What broke.</b> The front covers still carried the older Terrapin Junction picture. J. Eigen: <span class="q">"where is our new half colored cover of our FINAL-DRAFT SCALAR-IMAGE of Terrapin Junction"</span> and <span class="q">"we need our terrapin station journey pic to be scaled to the COVER"</span>.</div>
+<div><b>What changed.</b> Both front covers now use the final page 9 drawing: the whole scene scaled up as one piece to fill the art area, so every person keeps their page 9 proportions. The engine side is in full color and the station side is left as line art to color. The color stops along the platform tile lines, never through a person. The sky is extended above the scene with the drawing's own clouds and the station's own gable; at the bottom and right edges the picture runs on in its own flat colors, with nothing stretched or mirrored. The title, the band, the spine and the back covers did not change, except the age badge, which now reads 7–14 like the book inside.</div>
+<div><b>The effect.</b> The two covers are bound in their own folder beside v036c, CCB_v4_FINAL_v036c_COVERS_r2, with review copies whose cover page is the new one; every interior page is unchanged.</div>
+</div></div></details>
+</section>
+
+
+<section class="panel" id="p6">
+<h2>6 . The SXBs we faced, and how each kind was resolved</h2>
+<p>An SXB (strike-back) is J. Eigen's marked correction: a version that is close, with a note on what to fix. Over the rounds he wrote 66 SXBs on drawings and 15 on source picks at the first walk. Speedy added 16 by proxy on Dec 18.</p>
+
+<details open><summary>How we FIX-RES'd them: to source, and to scale</summary><div class="body">
+<ol>
+<li><b>To source.</b> Every fix starts from the floor, the version he agreed. Only the named part comes in from another version.</li>
+<li><b>To scale.</b> A fix becomes a check on every plate, which is how 13 checks grew to 16. People faults were fixed once, in the shared people kit: its arm solver always bends an elbow or knee the natural way, so every plate that draws a person inherits the fix. The people he liked were scaled or moved as drawn, never redrawn.</li>
+<li><b>Through the gate.</b> Each return is laid beside its floor and its previous version. It gets one retry; if that fails, the floor ships.</li>
+</ol>
+<p>A9 shows all three. His SXB on v005: <span class="q">"not a full blow STRIKE if this can be FIX-RES"</span>. The fix carried v006's back-view pair onto v005 in clean line and left v006's shading behind. His round-2 note on that pair: <span class="q">"great job apollo on the boy's hat holding and ALIGNING the BODY-APPENDAGE with the correct directional pose!"</span>. v007 was agreed by proxy, then by him in round 3.</p>
+</div></details>
+
+<details><summary>1 . Bodies: bends, backwards limbs, oversized parts (checks 1, 2, 5)</summary><div class="body">
+<p><span class="tag sky">example</span> A10 v003: <span class="q">"the kids pointing arm is too wide and ENGROSSED and the old man's right arm is BACKWARDS"</span>.</p>
+<div><span class="tag pine">resolved</span>
+  <ul>
+  <li>A10 went back to its floor, v002. Its people were left untouched; the later versions changed only the engine, the ground and the white front face.</li>
+  <li>The people kit was checked before any plate used it. The model sheet's puffed-up shoulder caps were caught (v001 SXB) and fixed (v002 AGREE).</li>
+  </ul></div>
+</div></details>
+
+<details><summary>2 . Hands: fingers, thumbs, wrists (check 3)</summary><div class="body">
+<p><span class="tag sky">example</span> A16 v006: the trucker's two fists on the wheel "read as knobs with no fingers".</p>
+<p><span class="tag pine">resolved</span> v007 makes the wheel a clear ring, with both hands wrapped over its rim and drawn with finger lines. It was agreed by proxy, then by him in round 3.</p>
+<p><span class="tag sky">example</span> A24's handshake ran from v001's "no fingers or knuckles" through v008 (fingers added), v009 (the grip grew onto a rock) and v010 (agreed). In round 3 he asked for a handshake of the two left hands.</p>
+<p><span class="tag pine">resolved</span> v011 drew the two left hands as plain ovals; his word was a real clasp, so v012 clasps them, fingers curled round the other hand and the thumb over the top. The top-hat man's reach was then about twice the cowboy's, so v013 brings him closer with his shoulder forward: the reaches are now 140 and 138 px, and the hands are about face size.</p>
+</div></details>
+
+<details><summary>3 . Heads and faces (check 4)</summary><div class="body">
+<p><span class="tag sky">example</span> A2 v001 to v003: <span class="q">"the conductor with the smiley face line and lack of FEATURES in his FACE"</span>. A13 in round 2: <span class="q">"the girl is waving to us and has no face"</span>.</p>
+<p><span class="tag pine">resolved</span> Faces are always drawn with features. A13 v007 has the girl facing us with a face and her arm at her side. It carries v003's conductor, as he asked, and he agreed it in round 3.</p>
+</div></details>
+
+<details><summary>4 . Framing, halos and the eye path (checks 7, 8, 11)</summary><div class="body">
+<p><span class="tag sky">example</span> A12 v010 to v012: <span class="q">"the camers block faces and there is white space bordering the blackened-cameras that is draws focus from the scenery"</span>.</p>
+<div><span class="tag pine">resolved</span>
+  <ul>
+  <li>v009_crowd became the floor.</li>
+  <li>In v013_crowd no camera covers a face.</li>
+  <li>v014_crowd swaps in v012's girl, as he asked, and he agreed it in round 3.</li>
+  </ul></div>
+</div></details>
+
+<details><summary>5 . Shading and blacks (check 9)</summary><div class="body">
+<p><span class="tag sky">example</span> J0 v008, the page that looked like "a kid starting shading across the entire page".</p>
+<div><span class="tag pine">resolved</span>
+  <ul>
+  <li>J0 rolled back to v007, keeping only v008's flag and its letters taken out. v010 has about fifteen outline stars and no grey, and he agreed it in round 3.</li>
+  <li>The black-change rule put the white back on A11's sorting case (v007).</li>
+  </ul></div>
+</div></details>
+
+<details><summary>6 . Machines and places (check 10)</summary><div class="body">
+<p><span class="tag sky">example</span> A22, the suspended railway: <span class="q">"the overhead track is badly angled and missing it's middle-section where the tram should be riding underneath it!!"</span></p>
+<div><span class="tag pine">resolved</span>
+  <ul>
+  <li>v007 gave one continuous rail over every wheel set, and became the new source plate.</li>
+  <li>In round 2 its perspective was struck. v010 hung the car from two C hangers on one rail, in one perspective.</li>
+  <li>In round 3 v008 was "so close". v011, built on v008, stops the rail where he marked it and lays the railings flat along the beam.</li>
+  </ul></div>
+<div><span class="tag sky">also</span>
+  <ul>
+  <li>A20 ("the cars still look 2d"): v008 gave every car a wider profile. In v011, J0's engine leads each row, with mixed freight and couplers at every joint.</li>
+  <li>A17 (<span class="q">"it looks like the back wheel has a horse stirrup gear"</span>): v011 draws two gears with even square teeth and a true crank.</li>
+  </ul></div>
+</div></details>
+
+<details><summary>7 . The drawing arena and the hidden logo (checks 12, 14)</summary><div class="body">
+<p><span class="tag sky">example</span> A7 v003: <span class="q">"I see the letters in a circle again! I thought we were not inhibiting the artist's view and drawing arena"</span>. And on the logo: <span class="q">"Also, I do not see the CCB logo in any of them! Textured in ofc like HIGHLIGHTS-HIDDEN-PICTURES"</span>.</p>
+<div><span class="tag pine">resolved</span>
+  <ul>
+  <li>The letters came out of the art, and the color lines now name the things instead (8 rows of the v034 words pass).</li>
+  <li>The logo went from missing, to drawn in, to "a lighthouse", to the real v033 logo, and then to harder spots. Every spot has its own line in the page-75 answer key.</li>
+  </ul></div>
+</div></details>
+
+<details><summary>8 . Words and the walk (check 15)</summary><div class="body">
+<p><span class="tag sky">example</span> Page 35's "under the wire" was a giveaway.</p>
+<div><span class="tag pine">resolved</span>
+  <ul>
+  <li>One word changed, to "from" (v034b).</li>
+  <li>Page 18's Yardmaster Challenge was reworded (v035b).</li>
+  <li>The picture walk's flags on pages 26, 27 and 34 are queued (BRIEF-248).</li>
+  </ul></div>
+</div></details>
+
+<details><summary>9 . Keeping what he liked, and the animals (checks 6, 13)</summary><div class="body">
+<p><span class="tag sky">example</span> A18b in round 2: <span class="q">"use this as the FINAL-DRAFT-VERSION. I like the animals better do not know why we messed with the positioning and framing of the animals in v003."</span> And on A21's cat: <span class="q">"cat's and animals help to make it enjoyable to color...noone wants to color humans in every drawing!"</span></p>
+<div><span class="tag pine">resolved</span>
+  <ul>
+  <li>A18b went back to v001 exactly.</li>
+  <li>Animals became check 13. No new animal was added unless one came free in a fix; birds came that way on A10's crate, A2's mailbox and A11's crane arm.</li>
+  <li>The style of the switcher man on A8p1 v002 became the style of the whole people kit.</li>
+  </ul></div>
+</div></details>
+
+<details open><summary>Still open when this page was written</summary><div class="body">
+<ul>
+<li><b>A18a's snowman.</b> One twig arm is about 1.7 times the other. A snowman is not a person, so it was left as drawn; say if you want it trimmed.</li>
+<li><b>Weak spots kept as passes:</b>
+  <ul>
+  <li>A22's rail ends in a busy corner.</li>
+  <li>A17's gears are drawn outside the wheel; real ones sit between the wheels.</li>
+  <li>A20's cars are shortened, with simpler trucks.</li>
+  <li>A4's woman has slightly short legs, but her feet are on the ground.</li>
+  </ul></li>
+</ul>
+</div></details>
+</section>
+
+
+<section class="panel" id="p7">
+<h2>7 . Words used</h2>
+<table>
+<tr><th>Term</th><th>In plain words</th></tr>
+<tr><td>DRAW-ENGINE</td><td>The drawing side run as one machine: sources, rules, Apollo's hand, gates and pickers. His phrase on A4: "our SCALAR-DRAWING-ENGINE-FLOWLINE".</td></tr>
+<tr><td>FLOWLINE</td><td>The nine rows, plus the no-SHAG gate, that every plate runs in order.</td></tr>
+<tr><td>SCALAR-DESCENDING (SCALAR-DESCENT)</td><td>Drawing down from a rich source to clean, colorable line art: OUTLINE (big shapes first), FRAME (fit the page's art box), DETAIL (clean up so the gaps stay wide enough to color).</td></tr>
+<tr><td>SCALE-UP ASCENSION</td><td>The other direction: when the descent leaves too little, zoom the whole frame in (never one object alone) and detail back up. Both directions, every time.</td></tr>
+<tr><td>SCALAR-SOURCE-DESCENDING-ACCENT-REPLICANT-ENGINE</td><td>His name for the source-to-page method itself, written down so it can run again for the next book.</td></tr>
+<tr><td>SOURCE-PICKER</td><td>The page where he ticks or strikes the candidate photos for each plate.</td></tr>
+<tr><td>SCALAR-SOURCE-PLATE-PICKER</td><td>The plate picker: one tab per plate showing the source, the floor and every newer version, each one to TICK, STRIKE or SXB.</td></tr>
+<tr><td>FLOOR, SOURCE-PLATE</td><td>The version he agreed. Every redraw starts from it, and it ships if the new one is worse.</td></tr>
+<tr><td>JOURNEY WALK</td><td>The board that walks each journey page's words against its source (walk 1) and then against its drawing (walk 2).</td></tr>
+<tr><td>DRAWABILITY, COLORABILITY, WALKABILITY</td><td>His three tests: can we draw it, can a child color it comfortably, and do the words match the drawing.</td></tr>
+<tr><td>Your limit</td><td>At most 35 tiny spaces (under 0.004 sq in) per square inch and at least 85% colorable, at 150 dpi. Your own proof code measures it.</td></tr>
+<tr><td>TICK (AGREE), STRIKE</td><td>Accept a version; reject it.</td></tr>
+<tr><td>SXB</td><td>Strike-back: close, but fix this. It always comes with a note.</td></tr>
+<tr><td>SXB &gt; FIX</td><td>His correction carried into the next version. It scales: a fix on one plate is a check on all.</td></tr>
+<tr><td>FIX-RES</td><td>FIX-RESOLVE: the fix that resolves an SXB, so the version can stand instead of being struck.</td></tr>
+<tr><td>SHAG</td><td>A new version that is worse than an earlier one at something the earlier one had right. A step backwards.</td></tr>
+<tr><td>No-SHAG gate, SHAG table</td><td>The side-by-side check before a version ships: each check marked BETTER, SAME or WORSE against the previous version and the floor.</td></tr>
+<tr><td>GAIN-FORM</td><td>What ships = floor + (gate &times; carrier).</td></tr>
+<tr><td>SHADING-HIGHLIGHTS</td><td>Shading, texture and highlights as a judgment call. Weigh the depth a mark adds against the coloring room it takes, and stay conservative first.</td></tr>
+<tr><td>THINKING-CODE</td><td>The five beats Apollo writes down before drawing each plate.</td></tr>
+<tr><td>By proxy</td><td>Speedy marking AGREE, STRIKE or SXB by J. Eigen's rules while he was away. His own marks always win.</td></tr>
+<tr><td>TRANSFERENCE-METHOD-MODEL</td><td>Moving the method from Apollo's hands into engines, one logged step at a time.</td></tr>
+<tr><td>Brief, report</td><td>Our written order to Apollo, and his written report back.</td></tr>
+<tr><td>Bind</td><td>Copying a passed build into 3-READY-FOR-YOU as a numbered set, never over an older one.</td></tr>
+</table>
+
+</section>
+
+</main>
+
+<footer>
+Written 2026-12-19 by Speedy for J. Eigen's review, from the project's files: the job card, the briefs and Apollo's reports, J. Eigen's pick files, the proxy registers, the walk registers and the bound sets. Each number is named to its file in this page's source and in a source list we keep with the project. Preview for Max: nothing here is public until J. Eigen approves it.
+</footer>
+
+</div>
+</body>
+</html>
